@@ -371,4 +371,6 @@ Mach calls no model. The main session and the agents use your Claude Code or Cod
 - [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) is where the drawing engine of the office and the art of its people come from. Our changes are listed in [docs/pixel-agents-changes.md](docs/pixel-agents-changes.md).
 - [MetroCity](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack) by JIK-A-4 is the art that those people are based on.
 
-Their licences are in [THIRD-PARTY.md](THIRD-PARTY.md).
+## License
+
+Mach’s own code is released under the [MIT License](LICENSE). The parts made by others keep their own licences, listed in [THIRD-PARTY.md](THIRD-PARTY.md).

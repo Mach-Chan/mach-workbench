@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Firstmate 的本机网页工作台：看进度、答问题、派任务",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

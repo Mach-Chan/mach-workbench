@@ -368,4 +368,6 @@ Mach 不调用模型。主会话处理提交、执行端完成任务时，会使
 - [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents)：办公室的绘制引擎与人物素材来自这个项目，修改内容见 [docs/pixel-agents-changes.md](docs/pixel-agents-changes.md)。
 - [MetroCity](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)：上述人物素材的原作，作者 JIK-A-4。
 
-第三方许可见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+## 许可证
+
+Mach 的自有代码采用 [MIT 许可证](LICENSE)。第三方部分适用各自的许可证，见 [THIRD-PARTY.md](THIRD-PARTY.md)。
