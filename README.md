@@ -77,9 +77,6 @@ No Firstmate or no account yet? Choose “先看示例” (See a sample) on the 
 
 You can close the guide at any time and go on later from “帮助 → 设置引导” (Help → Setup guide). Disconnecting is part of its “连接” step.
 
-> [!IMPORTANT]
-> Keep the main session running. While it is closed you can still read and submit; submissions wait in line until it starts again.
-
 > [!NOTE]
 > Codex waits in the foreground. Its window keeps showing “Working” and a running command, which starts again about every three minutes. That is normal; do not interrupt it. If it ends its turn instead, nothing you submit is picked up until you send it another message.
 
