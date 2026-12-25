@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="#一条命令看示例"><b>看示例</b></a> ·
-  <a href="#接入-claude-code"><b>接入 Claude Code</b></a> ·
-  <a href="#接入-codex"><b>接入 Codex</b></a> ·
+  <a href="#开始使用"><b>开始使用</b></a> ·
+  <a href="#应用比网页多什么"><b>Mac 应用</b></a> ·
   <a href="#各个页面"><b>各个页面</b></a> ·
   <a href="#常见问题"><b>常见问题</b></a>
 </p>
@@ -52,134 +52,104 @@ Mach 不调用任何模型。它读取 Firstmate 文件夹中的记录并显示�
 > [!IMPORTANT]
 > 主会话需要保持运行。它关闭后仍可查看与提交，提交的内容会排队，等主会话再次启动后处理。
 
-## 接入 Claude Code
+## 开始使用
 
-**准备**
-
-- macOS，已安装 `git`、`python3` 与 Node.js 22 或更新版本
-- 已安装 [GitHub CLI](https://cli.github.com/)，并用 `gh auth login` 登录
-- 已安装 [Claude Code](https://code.claude.com/docs/en/setup)，并已登录
-
-**第一步：下载并连接。** 在同一个文件夹中依次运行：
+需要 macOS 14 或更新版本。先下载并生成应用（需要 Xcode 命令行工具，可用 `xcode-select --install` 安装）：
 
 ```sh
-git clone https://github.com/kunchenguid/firstmate
 git clone https://github.com/Mach-Chan/mach-workbench
 cd mach-workbench
-node connect.mjs ../firstmate
+mac/build.sh
 ```
 
-终端会逐行列出已完成的设置，最后写明接下来的步骤。已有 Firstmate 时，跳过第一行，并把 `../firstmate` 换成它的位置。
+打开生成的 `mac/Mach.app`。请不要移动 `mach-workbench` 文件夹，应用从那里启动服务；应用本身可以放进“应用程序”。首次启动时显示“设置引导”，按步骤完成即可：
 
-**第二步：启动主会话。** 在第一步的文件夹中打开第二个终端窗口：
+1. **所需软件**：检查 Node.js、Git、Python 3、GitHub CLI、Claude Code 或 Codex，并给出缺少项目的安装命令。
+2. **Firstmate 文件夹**：选择已有的文件夹，或下载一份。
+3. **连接**：先列出要写入的文件，选择“连接”后才写入。
+4. **主会话**：在终端中启动 Claude Code 或 Codex，并发送第一条消息。
+5. **通知与试用**：选择是否接收通知，然后提交一条任务，收到第一条答复。
 
-```sh
-cd firstmate
-claude
-```
+尚未安装 Firstmate 或没有账号时，可以在“开始”页选择“先看示例”，其中的数据均为虚构。
 
-首次启动会询问是否信任这个文件夹，选择“Yes, I trust this folder”。随后发送第一条消息，例如“开始值守，持续等待网页提交”。Claude Code 会读取规则、检查所需工具，然后进入等待。缺少工具时，它会列出名称，经同意后再安装。
+设置引导可以随时关闭，之后从“帮助 → 设置引导”继续。取消连接也在其中的“连接”一步。
 
-**第三步：启动网页。** 回到第一个窗口：
-
-```sh
-node server.mjs
-```
-
-打开 <http://127.0.0.1:18924>。
-
-**第四步：确认连接。** 打开第三个窗口，进入 `mach-workbench` 文件夹：
-
-```sh
-node connect.mjs --check
-```
-
-三行都显示 `✓` 即为已连接。之后点选“新建任务”，写一件简单的事，例如“请只回复一句：连接成功”。在“提交记录”中，它会从“已送达”变为“已接单”，旁边显示答复。
-
-<details>
-<summary><b>没有连接上时</b></summary>
-
-| 现象 | 处理方法 |
-| --- | --- |
-| `✗ 规则` | 重新运行 `node connect.mjs ../firstmate`，再重新启动 Claude Code |
-| `✗ 收件监听` | 同上。缺少这一项时，空闲的会话可能收不到网页提交 |
-| `✗ 主会话`，提示“未启动” | 确认 Claude Code 是在 Firstmate 文件夹中启动的 |
-| `✗ 主会话`，提示“尚未进入等待” | 还没有发送第一条消息时，请先发送。否则 Claude Code 正在处理当前一轮，或停在询问权限的地方，请查看它的窗口 |
-| 提交后一直没有答复 | 查看 Claude Code 是否在等待确认。没有时，向它发送“请处理收件箱” |
-
-</details>
-
-## 接入 Codex
-
-**准备**
-
-- macOS，已安装 `git`、`python3`、`jq` 与 Node.js 22 或更新版本
-- 已安装 [GitHub CLI](https://cli.github.com/)，并用 `gh auth login` 登录
-- 已安装 [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)，并用 `codex login` 登录
-
-**第一步：下载并连接。** 在同一个文件夹中依次运行：
-
-```sh
-git clone https://github.com/kunchenguid/firstmate
-git clone https://github.com/Mach-Chan/mach-workbench
-cd mach-workbench
-node connect.mjs ../firstmate
-```
-
-终端会逐行列出已完成的设置，最后写明接下来的步骤。已有 Firstmate 时，跳过第一行，并把 `../firstmate` 换成它的位置。
-
-**第二步：启动主会话。** 在第一步的文件夹中打开第二个终端窗口：
-
-```sh
-cd firstmate
-codex
-```
-
-如果先提示更新，可以跳过。首次启动会询问是否信任这个文件夹，选择“Trust and continue”。随后显示“Hooks need review”，这些钩子来自 Firstmate 的 `.codex/hooks.json`，请先查看内容，再决定是否信任。选择“Continue without trusting”时，Mach 也可以使用。然后发送第一条消息，例如“开始值守，持续等待网页提交”。
-
-**第三步：启动网页。** 回到第一个窗口：
-
-```sh
-node server.mjs
-```
-
-打开 <http://127.0.0.1:18924>。
-
-**第四步：确认连接。** 打开第三个窗口，进入 `mach-workbench` 文件夹：
-
-```sh
-node connect.mjs --check
-```
-
-三行都显示 `✓` 即为已连接，发送第一条消息后可能需要几分钟。之后点选“新建任务”，写一件简单的事，例如“请只回复一句：连接成功”。在“提交记录”中，它会从“已送达”变为“已接单”，旁边显示答复。
+> [!IMPORTANT]
+> 请保持主会话运行。关闭期间仍可查看和提交，提交会排队，等它再次启动后处理。
 
 > [!NOTE]
 > Codex 在前台等待。窗口中会一直显示“Working”和一条运行中的命令，约每三分钟重新开始一次。这是正常现象，请不要中断。如果它结束了这一轮，网页提交要等到再次向它发送消息后才会处理。
 
+### 应用比网页多什么
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
+  <img src="docs/images/app.png" alt="Mach 应用窗口，内容为示例数据">
+</picture>
+
+- 独立的窗口与程序坞图标，图标上显示待处理的数量。
+- 有新问题时发送一条通知，点选后打开该问题。
+- 服务没有运行时自动启动。
+- 动效：新问题进入列表，答复飞向“提交记录”，切换页面时内容移入。可在“显示 → 动效”中关闭，也遵循系统的“减弱动态效果”。
+
+页面与数据和浏览器中相同，两者可以同时使用。
+
+**删除应用：** 退出 Mach，删除 `Mach.app`、`~/Library/Application Support/Mach` 与 `~/Library/WebKit/com.firstmate.mach.app`。如需同时停止服务，运行 `bin/ctl.sh stop`。需要断开 Firstmate 时，请先断开，见[常见问题](#常见问题)。
+
+<details>
+<summary><b>不使用应用时：用命令连接</b></summary>
+
+需要 `git`、`python3`、Node.js 22 或更新版本、已登录的 [GitHub CLI](https://cli.github.com/)，以及已登录的 [Claude Code](https://code.claude.com/docs/en/setup) 或 [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)。使用 Codex 时还需要 `jq`。
+
+在同一个文件夹中依次运行。已有 Firstmate 时，跳过第一行，并把 `../firstmate` 换成它的位置：
+
+```sh
+git clone https://github.com/kunchenguid/firstmate
+git clone https://github.com/Mach-Chan/mach-workbench
+cd mach-workbench
+node connect.mjs ../firstmate
+node server.mjs
+```
+
+打开第二个终端窗口，启动主会话，并发送第一条消息“开始值守，持续等待网页提交”：
+
+```sh
+cd firstmate
+claude    # 或 codex
+```
+
+首次启动会询问是否信任这个文件夹，请选择信任。Codex 随后显示“Hooks need review”，这些钩子来自 Firstmate 的 `.codex/hooks.json`，请先查看内容，再决定是否信任。选择“Continue without trusting”时，Mach 也可以使用。
+
+页面位于 <http://127.0.0.1:18924>。在 `mach-workbench` 中运行 `node connect.mjs --check`，三行都显示 `✓` 即为已连接，使用 Codex 时可能需要几分钟。运行 `node connect.mjs --undo` 可以取消连接。
+
+</details>
+
+<details>
+<summary><b>没有连接上时</b></summary>
+
+在应用中，设置引导会指出未完成的一步。使用命令时，运行 `node connect.mjs --check`：
+
+| 现象 | 处理方法 |
+| --- | --- |
+| `✗ 规则` | 重新运行 `node connect.mjs ../firstmate`，再重新启动主会话 |
+| `✗ 收件监听` | 同上。缺少这一项时，空闲的会话可能收不到网页提交 |
+| `✗ 主会话`，提示“未启动” | 确认主会话是在 Firstmate 文件夹中启动的，并且已经发送第一条消息 |
+| `✗ 主会话`，提示“尚未进入等待” | 查看它的窗口：可能仍在处理，或停在询问权限的地方。Codex 已经停下时，向它发送“请持续等待网页提交” |
+| 提交后一直没有答复 | 查看主会话是否在等待确认。没有时，向 Claude Code 发送“请处理收件箱”，向 Codex 发送“请持续等待网页提交” |
+| Codex 提示 GitHub 未登录 | 不影响提交与答复。可在普通终端中用 `gh auth status` 核对 |
+
+</details>
+
 <details>
 <summary><b>让 Codex 在两轮之间安静等待</b></summary>
 
-Firstmate 提供另一种等待方式，没有事情时不占用模型。它需要 Codex CLI 0.163.0 或更新的正式版本，并且要信任上面提到的钩子。启动 Codex 之前，在 Firstmate 文件夹中建立一个空文件：
+Firstmate 提供另一种等待方式，没有事情时不占用模型。它需要 Codex CLI 0.163.0 或更新的正式版本，并且要信任 Firstmate 的钩子。启动 Codex 之前，在 Firstmate 文件夹中建立一个空文件：
 
 ```sh
 touch config/codex-stop-park
 ```
 
 删除这个文件即恢复默认方式。未能进入安静等待时，Codex 会改回前台等待，原因记录在 `state/.codex-park.json`。详细条件见 [Firstmate 的说明](https://github.com/kunchenguid/firstmate/blob/main/docs/configuration.md#codex-native-stop-park-configcodex-stop-park)。这种方式尚未与 Mach 一起试用。
-
-</details>
-
-<details>
-<summary><b>没有连接上时</b></summary>
-
-| 现象 | 处理方法 |
-| --- | --- |
-| `✗ 规则` | 重新运行 `node connect.mjs ../firstmate`，再重新启动 Codex |
-| `✗ 收件监听` | 同上。缺少这一项时，空闲的会话可能收不到网页提交 |
-| `✗ 主会话`，提示“未启动” | 确认 Codex 是在 Firstmate 文件夹中启动的，并且已经发送第一条消息 |
-| `✗ 主会话`，提示“尚未进入等待” | 查看 Codex 的窗口：它可能仍在处理，或停在询问权限的地方。已经停下时，向它发送“请持续等待网页提交” |
-| 提交后一直没有答复 | 查看 Codex 是否仍在前台等待。已经停下时，向它发送“请持续等待网页提交” |
-| Codex 提示 GitHub 未登录 | 不影响提交与答复。可在普通终端中用 `gh auth status` 核对 |
 
 </details>
 
@@ -294,6 +264,7 @@ Firstmate 本身并不了解 Mach。因此 `connect.mjs` 会把一段简短的�
 | 任务对话 | `~/.claude/projects` 与 `~/.codex/sessions` | 读取，只显示与登记任务对应的会话 |
 | 网页提交 | Firstmate 的收件箱 `state/inbox/` | 通过 Firstmate 自带的 `bin/fm-inbox.sh` 写入 |
 | 部门设置、已撤回的任务与对话索引 | `mach-workbench` 的 `var/` | 读取与写入 |
+| 应用的设置，以及未发送的文字（保存一天） | `~/Library/Application Support/Mach/` | 由应用读取与写入 |
 | 连接设置 | 本文件夹的 `config/local.json`；Firstmate 文件夹的 `data/captain.md`、`data/backlog.md`、`data/mach-results/` 与 `state/mach-inbox.check.*` | 由 `connect.mjs` 写入，处理结果由主会话追加 |
 
 页面会隐去常见格式的口令与密钥，但不能识别所有写法。请不要把页面开放到公共网络。
@@ -313,13 +284,13 @@ Firstmate 本身并不了解 Mach。因此 `connect.mjs` 会把一段简短的�
 
 在后台运行：`bin/ctl.sh start`、`bin/ctl.sh status`、`bin/ctl.sh stop`。
 
-部门名称可在网页中修改，自动归类的依据在 [config/org.json](config/org.json)。接口说明见 [docs/API.md](docs/API.md)。测试命令为 `npm test`。
+部门名称可在网页中修改，自动归类的依据在 [config/org.json](config/org.json)。接口说明见 [docs/API.md](docs/API.md)。测试命令为 `npm test`。应用的源码与说明在 [mac/](mac/README.md)。
 
 </details>
 
 ## 使用限制
 
-- 只在 macOS 上使用与检查过。
+- 只在 macOS 上使用与检查过。应用需要 macOS 14 或更新版本。
 - 供一个人在一台计算机上使用，没有账号与权限管理。
 - 答复取决于主会话。主会话在窗口中等待确认时，网页提交也会等待。
 - 任务对话读取自 Claude Code 与 Codex 的本机会话文件。它们的格式变化后，对话可能暂时无法显示，其余页面不受影响。
@@ -351,7 +322,7 @@ Firstmate 本身并不了解 Mach。因此 `connect.mjs` 会把一段简短的�
 <details>
 <summary><b>怎样断开？</b></summary>
 
-在 `mach-workbench` 文件夹中运行 `node connect.mjs --undo`，再重新启动主会话。已有任务与报告保持不变。
+在应用中打开“帮助 → 设置引导”，在“连接”一步选择“取消连接”。也可以在 `mach-workbench` 文件夹中运行 `node connect.mjs --undo`。之后重新启动主会话。已有任务与报告保持不变。
 
 </details>
 

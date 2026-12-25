@@ -15,8 +15,8 @@
 
 <p align="center">
   <a href="#try-it-with-one-command"><b>Try it</b></a> ·
-  <a href="#connect-claude-code"><b>Connect Claude Code</b></a> ·
-  <a href="#connect-codex"><b>Connect Codex</b></a> ·
+  <a href="#get-started"><b>Get started</b></a> ·
+  <a href="#what-the-app-adds-to-the-page"><b>Mac app</b></a> ·
   <a href="#the-views"><b>The views</b></a> ·
   <a href="#questions-and-answers"><b>Q&amp;A</b></a>
 </p>
@@ -55,134 +55,104 @@ Mach never calls a model. It reads the records in your Firstmate folder, shows t
 > [!IMPORTANT]
 > Keep the main session running. While it is closed you can still read and submit; submissions wait in line until it starts again.
 
-## Connect Claude Code
+## Get started
 
-**What you need**
-
-- macOS with `git`, `python3` and Node.js 22 or newer
-- the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`
-- [Claude Code](https://code.claude.com/docs/en/setup), installed and signed in
-
-**Step 1: download and connect.** Run these in one folder, in this order:
+You need macOS 14 or newer. Download and build the app (this takes Apple's command line tools: `xcode-select --install`):
 
 ```sh
-git clone https://github.com/kunchenguid/firstmate
 git clone https://github.com/Mach-Chan/mach-workbench
 cd mach-workbench
-node connect.mjs ../firstmate
+mac/build.sh
 ```
 
-It prints one line for each thing it sets up and ends with the next steps. If you already have Firstmate, skip the first line and replace `../firstmate` with its location.
+Open the `mac/Mach.app` it makes. Leave the `mach-workbench` folder where it is, because the app starts the service from there; the app itself may go into Applications. On the first start, “设置引导” (Setup guide) opens and takes you through these steps:
 
-**Step 2: start the main session.** Open a second terminal window in the folder from step 1:
+1. **“所需软件” (Software):** looks for Node.js, Git, Python 3, the GitHub CLI, and Claude Code or Codex, and gives you the command for whatever is missing.
+2. **“Firstmate 文件夹” (Firstmate folder):** choose the one you have, or download it.
+3. **“连接” (Connect):** lists the files it will write, and writes them only after you click “连接”.
+4. **“主会话” (Main session):** starts Claude Code or Codex in Terminal and gives you the first message to send.
+5. **“通知” (Notifications) and “试一次” (Try it):** decide about notifications, then submit one task and get your first answer.
 
-```sh
-cd firstmate
-claude
-```
+No Firstmate or no account yet? Choose “先看示例” (See a sample) on the first page. All of its data is invented.
 
-On the first start, Claude Code asks whether you trust this folder. Choose “Yes, I trust this folder”. Then send a first message, for example “Start the watch and keep waiting for page submissions”. Claude Code reads its rules, checks its tools and begins to wait. If a tool is missing, it names the tool and installs it only after you agree.
+You can close the guide at any time and go on later from “帮助 → 设置引导” (Help → Setup guide). Disconnecting is part of its “连接” step.
 
-**Step 3: start the page.** Back in the first window:
-
-```sh
-node server.mjs
-```
-
-Open <http://127.0.0.1:18924>.
-
-**Step 4: check the connection.** In a third window, inside `mach-workbench`:
-
-```sh
-node connect.mjs --check
-```
-
-Three `✓` marks mean that you are connected. Now click “新建任务” (New task) and enter something harmless, such as “Please reply with one sentence: connected”. Under “提交记录” (Submissions) the task goes from “已送达” (Delivered) to “已接单” (Accepted), with the reply next to it.
-
-<details>
-<summary><b>If it does not connect</b></summary>
-
-| What you see | What to do |
-| --- | --- |
-| `✗ 规则` (rules) | Run `node connect.mjs ../firstmate` again, then restart Claude Code |
-| `✗ 收件监听` (inbox watch) | The same. Without it, an idle session may miss what you submit |
-| `✗ 主会话` (main session), “未启动” (not started) | Make sure that Claude Code was started inside the Firstmate folder |
-| `✗ 主会话`, “尚未进入等待” (not waiting yet) | Send the first message if you have not. Otherwise Claude Code is still busy or is asking for permission: look at its window |
-| A submission gets no reply | See whether Claude Code is waiting for a confirmation. If not, send it “Please handle the inbox” |
-
-</details>
-
-## Connect Codex
-
-**What you need**
-
-- macOS with `git`, `python3`, `jq` and Node.js 22 or newer
-- the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`
-- the [Codex CLI](https://learn.chatgpt.com/docs/codex/cli), signed in with `codex login`
-
-**Step 1: download and connect.** Run these in one folder, in this order:
-
-```sh
-git clone https://github.com/kunchenguid/firstmate
-git clone https://github.com/Mach-Chan/mach-workbench
-cd mach-workbench
-node connect.mjs ../firstmate
-```
-
-It prints one line for each thing it sets up and ends with the next steps. If you already have Firstmate, skip the first line and replace `../firstmate` with its location.
-
-**Step 2: start the main session.** Open a second terminal window in the folder from step 1:
-
-```sh
-cd firstmate
-codex
-```
-
-If Codex offers an update first, you can skip it. On the first start it asks whether you trust this folder. Choose “Trust and continue”. It then says “Hooks need review”: these hooks are Firstmate's own, from `.codex/hooks.json`. Review them before you trust them. Mach also works with “Continue without trusting”. Then send a first message, for example “Start the watch and keep waiting for page submissions”.
-
-**Step 3: start the page.** Back in the first window:
-
-```sh
-node server.mjs
-```
-
-Open <http://127.0.0.1:18924>.
-
-**Step 4: check the connection.** In a third window, inside `mach-workbench`:
-
-```sh
-node connect.mjs --check
-```
-
-Three `✓` marks mean that you are connected. This can take a few minutes after the first message. Now click “新建任务” (New task) and enter something harmless, such as “Please reply with one sentence: connected”. Under “提交记录” (Submissions) the task goes from “已送达” (Delivered) to “已接单” (Accepted), with the reply next to it.
+> [!IMPORTANT]
+> Keep the main session running. While it is closed you can still read and submit; submissions wait in line until it starts again.
 
 > [!NOTE]
 > Codex waits in the foreground. Its window keeps showing “Working” and a running command, which starts again about every three minutes. That is normal; do not interrupt it. If it ends its turn instead, nothing you submit is picked up until you send it another message.
 
+### What the app adds to the page
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
+  <img src="docs/images/app.png" alt="The window of the Mach app with the sample data">
+</picture>
+
+- A window and a Dock icon of its own, with the number of things waiting for you on the icon.
+- One notification for a new question; a click opens it.
+- It starts the service when it is not running.
+- Motion: a new question moves into the list, your answer flies to “提交记录” (Submissions), views slide in. Turn it off under “显示 → 动效” (View → Motion); it also follows the system's Reduce Motion setting.
+
+The page and the data are the same as in the browser, and you can use both at once.
+
+**Removing the app:** quit Mach, then delete `Mach.app`, `~/Library/Application Support/Mach` and `~/Library/WebKit/com.firstmate.mach.app`. To stop the service as well, run `bin/ctl.sh stop`. If you want to disconnect Firstmate, do that first; see [Questions and answers](#questions-and-answers).
+
+<details>
+<summary><b>Without the app: connect with commands</b></summary>
+
+You need `git`, `python3`, Node.js 22 or newer, the [GitHub CLI](https://cli.github.com/) signed in, and [Claude Code](https://code.claude.com/docs/en/setup) or the [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) signed in. Codex also needs `jq`.
+
+Run these in one folder, in this order. If you already have Firstmate, skip the first line and replace `../firstmate` with its location:
+
+```sh
+git clone https://github.com/kunchenguid/firstmate
+git clone https://github.com/Mach-Chan/mach-workbench
+cd mach-workbench
+node connect.mjs ../firstmate
+node server.mjs
+```
+
+Open a second terminal window, start the main session, and send it a first message, for example “Start the watch and keep waiting for page submissions”:
+
+```sh
+cd firstmate
+claude    # or codex
+```
+
+On the first start it asks whether you trust this folder: choose yes. Codex then says “Hooks need review”: these hooks are Firstmate's own, from `.codex/hooks.json`. Review them before you trust them. Mach also works with “Continue without trusting”.
+
+The page is at <http://127.0.0.1:18924>. Run `node connect.mjs --check` in `mach-workbench`: three `✓` marks mean that you are connected. With Codex this can take a few minutes. `node connect.mjs --undo` disconnects.
+
+</details>
+
+<details>
+<summary><b>If it does not connect</b></summary>
+
+In the app, the setup guide shows the step that is not finished. With commands, run `node connect.mjs --check`:
+
+| What you see | What to do |
+| --- | --- |
+| `✗ 规则` (rules) | Run `node connect.mjs ../firstmate` again, then restart the main session |
+| `✗ 收件监听` (inbox watch) | The same. Without it, an idle session may miss what you submit |
+| `✗ 主会话` (main session), “未启动” (not started) | Make sure that it was started inside the Firstmate folder and that you have sent the first message |
+| `✗ 主会话`, “尚未进入等待” (not waiting yet) | Look at its window. It may still be busy or asking for permission. If Codex has stopped, send it “Keep waiting for page submissions” |
+| A submission gets no reply | See whether the main session is waiting for a confirmation. If not, send Claude Code “Please handle the inbox”, or Codex “Keep waiting for page submissions” |
+| Codex says that GitHub is not signed in | This does not affect submissions and replies. Run `gh auth status` in a normal terminal to check |
+
+</details>
+
 <details>
 <summary><b>Let Codex wait quietly between turns</b></summary>
 
-Firstmate has a second way of waiting that uses no model while nothing happens. It needs a release of the Codex CLI at 0.163.0 or newer, and you have to trust the hooks mentioned above. Before you start Codex, create an empty file in the Firstmate folder:
+Firstmate has a second way of waiting that uses no model while nothing happens. It needs a release of the Codex CLI at 0.163.0 or newer, and you have to trust Firstmate's hooks. Before you start Codex, create an empty file in the Firstmate folder:
 
 ```sh
 touch config/codex-stop-park
 ```
 
 Delete the file to return to the default. If quiet waiting cannot start, Codex falls back to the foreground and notes the reason in `state/.codex-park.json`. The full conditions are in [Firstmate's documentation](https://github.com/kunchenguid/firstmate/blob/main/docs/configuration.md#codex-native-stop-park-configcodex-stop-park). We have not tried this mode together with Mach.
-
-</details>
-
-<details>
-<summary><b>If it does not connect</b></summary>
-
-| What you see | What to do |
-| --- | --- |
-| `✗ 规则` (rules) | Run `node connect.mjs ../firstmate` again, then restart Codex |
-| `✗ 收件监听` (inbox watch) | The same. Without it, an idle session may miss what you submit |
-| `✗ 主会话` (main session), “未启动” (not started) | Make sure that Codex was started inside the Firstmate folder and that you have sent the first message |
-| `✗ 主会话`, “尚未进入等待” (not waiting yet) | Look at its window. Codex may still be busy or asking for permission. If it has stopped, send it “Keep waiting for page submissions” |
-| A submission gets no reply | See whether Codex is still waiting in the foreground. If it has stopped, send it “Keep waiting for page submissions” |
-| Codex says that GitHub is not signed in | This does not affect submissions and replies. Run `gh auth status` in a normal terminal to check |
 
 </details>
 
@@ -297,6 +267,7 @@ Every answer shows what came of it: under way, done, or not done and why. A task
 | Conversations | `~/.claude/projects` and `~/.codex/sessions` | Read; only sessions that belong to a registered task are shown |
 | What you submit | Firstmate's inbox, `state/inbox/` | Written with Firstmate's own `bin/fm-inbox.sh` |
 | Departments, withdrawn tasks, conversation index | `var/` in `mach-workbench` | Read and written |
+| The app's settings, and text you have not sent yet (kept for a day) | `~/Library/Application Support/Mach/` | Read and written by the app |
 | The connection | `config/local.json` here; in the Firstmate folder `data/captain.md`, `data/backlog.md`, `data/mach-results/` and `state/mach-inbox.check.*` | Written by `connect.mjs`; results are added by the main session |
 
 The page hides passwords and keys in common formats, but it cannot recognise every form. Do not expose the page to a public network.
@@ -316,13 +287,13 @@ Another port: `node connect.mjs ../firstmate --port 18930`.
 
 In the background: `bin/ctl.sh start`, `bin/ctl.sh status`, `bin/ctl.sh stop`.
 
-Departments can be renamed on the page. [config/org.json](config/org.json) decides which department a task is sorted into. The interface of the server is described in [docs/API.md](docs/API.md) (Chinese). Run the tests with `npm test`.
+Departments can be renamed on the page. [config/org.json](config/org.json) decides which department a task is sorted into. The interface of the server is described in [docs/API.md](docs/API.md) (Chinese). Run the tests with `npm test`. The source of the app is in [mac/](mac/README.md).
 
 </details>
 
 ## Limits
 
-- Used and tested on macOS only.
+- Used and tested on macOS only. The app needs macOS 14 or newer.
 - Made for one person on one computer. There are no accounts and no permissions.
 - Replies depend on the main session. While it is waiting for a confirmation in its window, submissions wait too.
 - Conversations are read from the local session files of Claude Code and Codex. If their format changes, conversations may not be shown for a while; everything else keeps working.
@@ -354,7 +325,7 @@ Yes. A Firstmate folder has one main session at a time, but its tasks can go to 
 <details>
 <summary><b>How do I disconnect?</b></summary>
 
-Run `node connect.mjs --undo` in `mach-workbench`, then restart the main session. Tasks and reports stay as they are.
+In the app, open “帮助 → 设置引导” (Help → Setup guide) and choose “取消连接” (Disconnect) in the “连接” step. Or run `node connect.mjs --undo` in `mach-workbench`. Then restart the main session. Tasks and reports stay as they are.
 
 </details>
 

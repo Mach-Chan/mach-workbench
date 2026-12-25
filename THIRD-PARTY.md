@@ -5,7 +5,7 @@ Mach has no package dependencies. It contains two parts made by others.
 ## Pixel Agents
 
 - Source: <https://github.com/pixel-agents-hq/pixel-agents>, revision `746663cbc0a35ac7a9ed27b2e5f26f1ad5fe38bc`
-- Used in: [`public/iso.js`](public/iso.js) (character engine and character art) and the pictures in `docs/images`
+- Used in: [`public/iso.js`](public/iso.js) (character engine and character art), the pictures in `docs/images`, and the office of the app's setup guide, [`mac/Guide/office.png`](mac/Guide/office.png) ([origin](mac/Guide/ART.md))
 - Changes: [docs/pixel-agents-changes.md](docs/pixel-agents-changes.md)
 
 ```text
