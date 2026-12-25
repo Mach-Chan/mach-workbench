@@ -1,0 +1,18 @@
+{
+  "comment": "部门与归类规则。部门由任务编号的分词与标题关键词推断，按 rules 的顺序取第一条命中的，都不命中则归 CEO 待分配；网页提交时明确指定的部门优先。五个部门编号固定，名称可以在此修改，也可以在页面的“组织架构”中修改。relations 登记 Firstmate 待办中没有写明的主子关系；exclude.idPatterns 中的编号不展示、不计数、不提醒。",
+  "departments": {
+    "ceo": "CEO 统筹",
+    "product": "产品部",
+    "dataops": "数据与运营部",
+    "quality": "质量管理部",
+    "personal": "个人事务组"
+  },
+  "rules": [
+    { "department": "quality", "idTokens": ["qa", "review", "audit"], "titlePrefix": ["验收", "复核"], "title": ["独立复核", "独立验收", "只读复核", "审核"], "basis": "复核与验收类任务归质量管理部" },
+    { "department": "personal", "idTokens": ["personal", "home"], "title": ["个人事务", "个人工具", "行程", "读书"], "basis": "个人事务归个人事务组" },
+    { "department": "dataops", "idTokens": ["data", "report", "dashboard", "backup"], "title": ["报表", "看板", "数据", "统计", "备份", "监控"], "basis": "报表、看板与日常数据归数据与运营部" },
+    { "department": "product", "idTokens": ["proto", "prd", "ui", "page"], "title": ["原型", "PRD", "改版", "界面", "需求", "页面"], "basis": "原型、需求与界面归产品部" }
+  ],
+  "relations": [],
+  "exclude": { "idPatterns": [], "basis": "" }
+}

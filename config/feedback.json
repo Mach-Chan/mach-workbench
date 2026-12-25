@@ -1,0 +1,5 @@
+{
+  "comment": "提交与处理结果。resultsFile：处理结果文件，相对于 FM_HOME。remindAfterMinutes：提交超过该分钟数仍未读取时，页面提示等待时长并提供“重新通知”。",
+  "resultsFile": "data/mach-results/results.jsonl",
+  "remindAfterMinutes": { "answer": 5, "message": 5, "reconcile": 5, "new-task": 10 }
+}

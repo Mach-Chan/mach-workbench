@@ -1,0 +1,5 @@
+var/
+config/local.json
+config/ui
+node_modules/
+.DS_Store

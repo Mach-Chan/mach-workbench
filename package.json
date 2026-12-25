@@ -1,0 +1,14 @@
+{
+  "name": "mach-workbench",
+  "version": "1.0.0",
+  "description": "Firstmate 的本机网页工作台：看进度、答问题、派任务",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "connect": "node connect.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
